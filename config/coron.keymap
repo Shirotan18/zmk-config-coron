@@ -98,6 +98,11 @@
             key-positions = <12 26>;
             layers = <3>;
         };
+        voice_input {
+            bindings = <&kp F16>;
+            key-positions = <35 36 48>;
+            layers = <0>;
+        };
     };
 
     macros {
