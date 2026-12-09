@@ -37,7 +37,7 @@
 
 &trackball {
     automouse-layer = <99>;
-    scroll-layers = <5>;
+    scroll-layers = <5 11>;
 };
 
 / {
@@ -50,48 +50,63 @@
         shift_tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <12 13>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         double_quotation {
             bindings = <&kp JP_DQUOTE>; /* 修正：JIS定義コードへ最適化 */
             key-positions = <20 21>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         eq {
             bindings = <&kp JP_EQUAL>; /* 修正：JIS定義コードへ最適化 */
             key-positions = <24 25>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
         question {
             bindings = <&kp QUESTION>; /* QUESTION はZMK標準のままでJISでも「？」になります */
             key-positions = <38 39>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
         combo_key_23_24 {
             bindings = <&kp SEMICOLON>;
             key-positions = <23 24>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         click_left {
             bindings = <&mkp MB1>;
             key-positions = <21 22>;
+            layers = <0 1 2 3 4 5 6 7 8 9>;
         };
 
         click_right {
             bindings = <&mkp MB2>;
             key-positions = <22 23>;
+            layers = <0 1 2 3 4 5 6 7 8 9>;
         };
 
         click_middle {
             bindings = <&mkp MB3>;
             key-positions = <22 36>;
+            layers = <0 1 2 3 4 5 6 7 8 9>;
         };
 
         to_scroll_layer {
             bindings = <&mo 5>;
             key-positions = <21 22 23>;
+            layers = <0 1 2 3 4 5 6 7 8 9>;
+        };
+        mouse_jl_scroll {
+            bindings = <&mo 11>;
+            key-positions = <21 23>;
+            layers = <10>;
         };
         print_screen {
             bindings = <&kp PRINTSCREEN>;
             key-positions = <36 37 48>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
         capslock {
             bindings = <&kp LS(CAPS)>;
@@ -102,6 +117,16 @@
             bindings = <&kp F16>;
             key-positions = <35 36 48>;
             layers = <0>;
+        };
+        default_to_game {
+            bindings = <&tog 9>;
+            key-positions = <17 19 47>;
+            layers = <0>;
+        };
+        game_to_default {
+            bindings = <&tog 9>;
+            key-positions = <17 19 47>;
+            layers = <9>;
         };
     };
 
@@ -115,6 +140,13 @@
     };
 
     behaviors {
+        mouse_space: mouse_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -161,7 +193,7 @@
                 &kp ESC  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &lt_bracket JP_AT MINUS
                 &kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &lt 6 JP_KANA  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp ENTER
                 &kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &lt 3 JP_COLON  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &sl_under  &kp RIGHT_SHIFT
-                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp INT_MUHENKAN  &lt 3 SPACE  &td_layer  &lt 7 JP_HANZEN  &kp BACKSPACE  &lt 1 SPACE  &kp DEL  &kp LS(EQUAL)
+                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp INT_MUHENKAN  &lt 3 SPACE  &td_layer  &lt 7 JP_HANZEN  &kp BACKSPACE  &mouse_space 10 SPACE  &kp DEL  &kp LS(EQUAL)
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -238,6 +270,31 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &lt_bracket KP_PLUS KP_N4  &kp KP_N5  &lt_bracket KP_MINUS KP_N6  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_N1  &lt_bracket KP_DIVIDE KP_N2  &lt_bracket KP_DOT KP_N3  &kp KP_DOT  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_N0  &trans  &trans
+            >;
+        };
+        /* Layer 9: game */
+        game_layer_9 {
+            bindings = <
+                &kp ESC  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS
+                &kp LSHIFT  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &lt 6 JP_KANA  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp ENTER
+                &kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &lt 3 JP_COLON  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &sl_under  &kp RIGHT_SHIFT
+                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp V  &kp N4  &kp SPACE  &kp M  &kp BACKSPACE  &mouse_space 10 SPACE  &kp DELETE  &kp F12
+            >;
+        };
+        mouse_hold_layer_10 {
+            bindings = <
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &mkp MB1 &mkp MB3 &mkp MB2 &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            >;
+        };
+        mouse_scroll_layer_11 {
+            bindings = <
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
     };
