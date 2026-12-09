@@ -37,7 +37,7 @@
 
 &trackball {
     automouse-layer = <99>;
-    scroll-layers = <5 11>;
+    scroll-layers = <5 12>;
 };
 
 / {
@@ -78,30 +78,25 @@
         click_left {
             bindings = <&mkp MB1>;
             key-positions = <21 22>;
-            layers = <0 1 2 3 4 5 6 7 8 9>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         click_right {
             bindings = <&mkp MB2>;
             key-positions = <22 23>;
-            layers = <0 1 2 3 4 5 6 7 8 9>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         click_middle {
             bindings = <&mkp MB3>;
             key-positions = <22 36>;
-            layers = <0 1 2 3 4 5 6 7 8 9>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
 
         to_scroll_layer {
             bindings = <&mo 5>;
             key-positions = <21 22 23>;
-            layers = <0 1 2 3 4 5 6 7 8 9>;
-        };
-        mouse_jl_scroll {
-            bindings = <&mo 11>;
-            key-positions = <21 23>;
-            layers = <10>;
+            layers = <0 1 2 3 4 5 6 7 8>;
         };
         print_screen {
             bindings = <&kp PRINTSCREEN>;
@@ -118,15 +113,20 @@
             key-positions = <35 36 48>;
             layers = <0>;
         };
-        default_to_game {
-            bindings = <&tog 9>;
-            key-positions = <17 19 47>;
-            layers = <0>;
+        game_default {
+            bindings = <&to 0>;
+            key-positions = <15 19 47>;
+            layers = <9 10>;
         };
-        game_to_default {
-            bindings = <&tog 9>;
+        game_rhythm {
+            bindings = <&to 9>;
+            key-positions = <16 19 47>;
+            layers = <0 9 10>;
+        };
+        game_action {
+            bindings = <&to 10>;
             key-positions = <17 19 47>;
-            layers = <9>;
+            layers = <0 9 10>;
         };
     };
 
@@ -140,12 +140,12 @@
     };
 
     behaviors {
-        mouse_space: mouse_space {
+        mouse_k: mouse_k {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
-            bindings = <&mo>, <&kp>;
+            bindings = <&mo>, <&mkp>;
         };
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
@@ -193,7 +193,7 @@
                 &kp ESC  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &lt_bracket JP_AT MINUS
                 &kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &trans  &lt 6 JP_KANA  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp ENTER
                 &kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &lt 3 JP_COLON  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &sl_under  &kp RIGHT_SHIFT
-                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp INT_MUHENKAN  &lt 3 SPACE  &td_layer  &lt 7 JP_HANZEN  &kp BACKSPACE  &mouse_space 10 SPACE  &kp DEL  &kp LS(EQUAL)
+                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp INT_MUHENKAN  &lt 3 SPACE  &td_layer  &lt 7 JP_HANZEN  &kp BACKSPACE  &lt 1 SPACE  &kp DEL  &kp LS(EQUAL)
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -272,24 +272,35 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_N0  &trans  &trans
             >;
         };
-        /* Layer 9: game */
-        game_layer_9 {
+        /* 9: rhythm game; hold position 38 for mouse controls. */
+        rhythm_game {
             bindings = <
                 &kp ESC  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS
-                &kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &lt 6 JP_KANA  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp ENTER
-                &kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &lt 3 JP_COLON  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &sl_under  &kp RIGHT_SHIFT
-                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp V  &kp N4  &kp SPACE  &kp M  &kp BACKSPACE  &mouse_space 10 SPACE  &kp DELETE  &kp F12
+                &kp LSHIFT  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &lt 6 JP_KANA  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp ENTER
+                &kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &lt 3 JP_COLON  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &mo 11  &kp RIGHT_SHIFT
+                &kp LCTRL  &kp LEFT_WIN  &kp LEFT_ALT  &kp V  &kp N4  &kp SPACE  &kp M  &kp BACKSPACE  &kp SPACE  &kp DELETE  &kp F12
             >;
         };
-        mouse_hold_layer_10 {
+        /* 10: action game; J/K/L operate mouse buttons directly. */
+        action_game {
+            bindings = <
+                &kp ESC &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &kp MINUS
+                &kp LSHIFT &kp A &kp S &kp D &kp F &kp G &none &lt 6 JP_KANA &kp H &mkp MB1 &mouse_k 12 MB3 &mkp MB2 &kp SEMI &kp ENTER
+                &kp LEFT_SHIFT &kp Z &kp X &kp C &kp V &kp B &lt 3 JP_COLON &kp B &kp N &kp M &kp COMMA &kp DOT &sl_under &kp RIGHT_SHIFT
+                &kp LCTRL &kp LEFT_WIN &kp LEFT_ALT &kp V &kp N4 &kp SPACE &kp M &kp BACKSPACE &kp SPACE &kp DELETE &kp F12
+            >;
+        };
+        /* 11: momentary mouse controls for rhythm mode. */
+        rhythm_mouse {
             bindings = <
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans &trans &trans &trans &mkp MB1 &mkp MB3 &mkp MB2 &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &mkp MB1 &mouse_k 12 MB3 &mkp MB2 &trans &trans
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
-        mouse_scroll_layer_11 {
+        /* 12: hold K to scroll the trackball. */
+        game_scroll {
             bindings = <
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
